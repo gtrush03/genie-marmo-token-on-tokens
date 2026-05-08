@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Token on Tokens — A playful R&B-reggae PSA about AI addiction. Out now.</title>
+  <meta name="description" content="A playful R&B-reggae PSA about AI addiction. Out now.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Token on Tokens">
+  <meta property="og:description" content="A playful R&B-reggae PSA about AI addiction. Out now.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0d0a14;
+      --bg1: #161122;
+      --bg2: #1f182f;
+      --ink0: #fef6e4;
+      --ink1: #dad3c5;
+      --ink-mute: #928c86;
+      --line: #312d33;
+      --line-strong: #555152;
+      --accent: #ff2d6f;
+      --accent-soft: #6e1838;
+      --display: Anton, Impact, sans-serif;
+      --body: 'IBM Plex Sans', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 14px; }
+
+/* PSA pastiche: scanlines + chromatic crackle on hero */
+body { position: relative; }
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.08) 2px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  mix-blend-mode: multiply; opacity: .6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/></svg>");
+  opacity: .07; mix-blend-mode: screen;
+}
+
+/* Hero: glow ring around image + tracking warble */
+.hero h1 { text-shadow: 0 0 32px rgba(255,45,111,0.35); font-style: normal; text-transform: uppercase; }
+.hero h1 em { color: var(--accent); text-shadow: 0 0 22px rgba(255,45,111,0.65); font-style: italic; text-transform: lowercase; }
+.hero .lede { color: var(--ink1); font-style: italic; }
+.hero-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(115deg, rgba(255,45,111,0.18) 0%, transparent 35%, transparent 70%, rgba(255,45,111,0.12) 100%);
+  mix-blend-mode: screen;
+}
+
+/* CTA in hero */
+.hero-content .hero-ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-content .btn { margin-top: 0; }
+.btn-ghost { color: var(--ink0); border: 1px solid var(--accent); background: transparent; }
+.btn-ghost:hover { background: rgba(255,45,111,.12); }
+
+/* Chapters: PSA style — uppercase, double-rule numbering */
+.chapter { border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line); position: relative; }
+.chapter::before {
+  content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 1px;
+  background: var(--accent); opacity: .35;
+}
+.chapter h2 { text-transform: uppercase; letter-spacing: -0.01em; font-style: normal; line-height: 1.05; }
+.chapter h2 em { color: var(--accent); font-style: italic; text-transform: lowercase; }
+.chapter .num { color: var(--accent); }
+.chapter p:first-of-type::first-letter { color: var(--accent); font-style: italic; }
+
+/* Callout (the hook quote) */
+.callout {
+  margin: 36px 0; padding: 22px 26px;
+  background: rgba(255,45,111,0.08);
+  border-left: 3px solid var(--accent);
+  font-family: var(--display); font-size: clamp(20px,2.4vw,28px); line-height: 1.25;
+  color: var(--ink0); letter-spacing: -0.005em; font-style: italic; text-transform: none;
+}
+.callout .warn { color: var(--accent); margin-right: 8px; font-style: normal; }
+
+/* Symptom stat grid */
+.symptom-grid {
+  margin: 40px 0 18px;
+  display: grid; gap: 1px;
+  grid-template-columns: 1fr 1fr;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+@media (min-width: 720px) { .symptom-grid { grid-template-columns: repeat(4, 1fr); } }
+.symptom { background: var(--bg1); padding: 28px 18px; display: flex; flex-direction: column; gap: 10px; min-height: 140px; }
+.symptom .big { font-family: var(--display); font-size: clamp(34px, 4.4vw, 56px); line-height: 1; color: var(--accent); letter-spacing: -0.02em; }
+.symptom .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); margin-top: auto; }
+
+.footnote {
+  margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+  color: var(--ink-mute); text-transform: uppercase;
+}
+
+/* Warning list */
+.warning-list { margin: 40px 0 18px; border-top: 1px solid var(--line); }
+.warning-list dt {
+  font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px);
+  text-transform: uppercase; letter-spacing: -0.005em; color: var(--ink0);
+  padding: 22px 0 6px; border-bottom: 1px dashed var(--line); display: flex; gap: 14px;
+}
+.warning-list dd {
+  padding: 12px 0 22px; color: var(--ink1); border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+/* Pull quote: PSA stinger */
+.pullquote { background: linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 50%, var(--bg0) 100%); }
+.pullquote blockquote { font-style: normal; text-transform: uppercase; letter-spacing: -0.01em; max-width: 18ch; }
+.pullquote blockquote em { color: var(--accent); }
+.pullquote cite::before { content: "— "; }
+
+/* Gallery: PSA evidence board */
+.gallery { background: var(--bg1); border-top: 1px solid var(--accent-soft); border-bottom: 1px solid var(--accent-soft); }
+.gallery .wrap::before {
+  content: "EXHIBITS · A B C D"; display: block;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em;
+  color: var(--accent); margin-bottom: 28px;
+}
+.gallery-grid img { border-radius: 4px; border: 1px solid var(--accent-soft); aspect-ratio: 1/1; }
+
+/* CTA */
+.cta-section {
+  background:
+    radial-gradient(circle at center, rgba(255,45,111,0.18) 0%, transparent 60%),
+    var(--bg0);
+  border-top: 2px solid var(--accent);
+}
+.cta-section h2 { font-style: normal; text-transform: uppercase; }
+.cta-section h2 em { font-style: italic; color: var(--accent); text-transform: lowercase; }
+.cta-section .btn-primary { box-shadow: 0 0 0 1px var(--accent), 0 0 32px rgba(255,45,111,0.55); padding: 0 36px; min-height: 64px; font-size: 17px; text-transform: uppercase; letter-spacing: 0.08em; }
+.cta-section .ps {
+  margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+  color: var(--ink-mute); text-transform: uppercase;
+}
+
+/* Footer */
+footer .row { align-items: flex-start; }
+footer .made { color: var(--ink-mute); }
+footer .links a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* Mobile tweaks */
+@media (max-width: 720px) {
+  .hero h1 { font-size: clamp(40px, 12vw, 64px); }
+  .symptom { padding: 22px 16px; min-height: 120px; }
+  .warning-list dt { flex-direction: column; gap: 4px; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; opacity: 1; transform: none; }
+}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Token on Tokens</a>
+  <span class="chapter-tracker">PSA · NEW SINGLE · MARMO</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="A line of glowing pink token cubes on a cracked plate, 1980s anti-drug PSA pastiche."></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>PSA · NEW SINGLE · MARMO</span>
+    <h1>this is your <em>wallet</em><br>on tokens.</h1>
+    <p class="lede">A playful R&amp;B-reggae number about AI addiction, runaway API bills, and the sweet sweet hit of one more prompt. Any questions?</p>
+    <div class="hero-ctas">
+      <a href="https://suno.com/search/song?q=Token+on+Tokens" target="_blank" rel="noopener" class="btn btn-primary">▶ Listen on Suno</a>
+      <a href="#warning" class="btn btn-ghost">Read the warning label</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="chapter reveal">
+  <div class="narrow">
+    <span class="num">Chapter 01 — the hook</span>
+    <h2>“my bank is broken — <em>because i'm token on tokens.</em>”</h2>
+    <p>Skanking offbeat guitar. A silky R&amp;B vocal slipping under it like a confession. The new single from <em>marmo</em> drops with a wink and a warning: token addiction is a real thing now, and the chorus knows it.</p>
+<p class="callout"><span class="warn">⚠</span> "My bank is broken — because I'm token on tokens. My wallet's choking — because I'm token on tokens."</p>
+<p>It opens like a love song. By the second verse, it's a public service announcement.</p>
+  </div>
+</section>
+
+<section class="pullquote reveal">
+  <div class="narrow">
+    <blockquote>imagine a man <em>snorting</em> a motorcycle. now imagine he's snorting tokens.</blockquote>
+    <cite>the commercial · 1986 · pastiche</cite>
+  </div>
+</section>
+
+<section class="chapter reveal">
+  <div class="narrow">
+    <span class="num">Chapter 02 — the commercial</span>
+    <h2>know <em>the signs</em>.</h2>
+    <p>You remember the eighties commercial. The one with the man, the mirror, the rolled bill, and the punchline: "this is your brain on drugs." A motorcycle disappearing up a nostril. A dinner plate dusted with regret.</p>
+<p>Now do it again, but the powder is glowing pink cubes. Tokens. Each one a fraction of a cent. Each one a little more context, a little more output, a little less rent.</p>
+<p>That's the energy. Eighties grain. Stern voiceover. Tragic synth pad. A single tear, but make it a cursor blink.</p>
+
+<div class="symptom-grid">
+  <div class="symptom"><span class="big">3 a.m.</span><span class="lbl">last prompt sent</span></div>
+  <div class="symptom"><span class="big">$ —</span><span class="lbl">monthly api spend</span></div>
+  <div class="symptom"><span class="big">∞</span><span class="lbl">context windows chased</span></div>
+  <div class="symptom"><span class="big">1</span><span class="lbl">song about it</span></div>
+</div>
+<p class="footnote">If you recognize three or more, press play.</p>
+  </div>
+</section>
+
+<section class="gallery reveal">
+  <div class="wrap">
+    <div class="gallery-grid"><img src="assets/gallery-1.jpg" alt="Pixelated tokens spilling out of a tube TV at 3am" loading="lazy">
+<img src="assets/gallery-2.jpg" alt="A cracked credit card leaking pink magnetic vapor" loading="lazy">
+<img src="assets/gallery-3.jpg" alt="A hand reaching for a glowing token under a desk lamp" loading="lazy">
+<img src="assets/gallery-4.jpg" alt="A teetering tower of pink token cubes on silk" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="warning" class="chapter reveal">
+  <div class="narrow">
+    <span class="num">Chapter 03 — warning label</span>
+    <h2>side effects <em>may include.</em></h2>
+    <p>Side effects of prolonged token use may include any of the following. Read carefully. Do not operate a credit card while listening.</p>
+
+<dl class="warning-list">
+  <dt>01 · Choking wallet</dt><dd>A tightness in the chest near the credit card. Often misdiagnosed as heartburn.</dd>
+  <dt>02 · Phantom prompts</dt><dd>Composing messages to a chatbot in your sleep. Dreaming in JSON.</dd>
+  <dt>03 · Context fever</dt><dd>Sweating over a 200k window like it owes you money.</dd>
+  <dt>04 · Subscription stacking</dt><dd>Six tabs. Six logos. One overdraft.</dd>
+  <dt>05 · Hallucinated productivity</dt><dd>Mistaking output for progress. Mistaking progress for life.</dd>
+  <dt>06 · The skank</dt><dd>An uncontrollable urge to nod along to the chorus. This one is incurable.</dd>
+</dl>
+
+<p class="footnote">A satirical PSA. No tokens were harmed in the making of this song.</p>
+  </div>
+</section>
+
+<section id="listen" class="cta-section reveal">
+  <div class="narrow">
+    <h2>Press play. <em>just one more hit.</em></h2>
+    <p>It's only a song. It's only a song. It's only a song.</p>
+    <a href="https://suno.com/search/song?q=Token+on+Tokens" target="_blank" rel="noopener" class="btn btn-primary">▶ Listen on Suno</a>
+    <p class="ps">If you press play and the wallet is choking — that's the song working.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for @marmo · 2026-05-08 · A satirical PSA. No tokens were harmed.</div>
+    <div class="links"><a href="#listen">Listen</a>
+<a href="#warning">The warning</a>
+<a href="#about">About the song</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#a59c91;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
